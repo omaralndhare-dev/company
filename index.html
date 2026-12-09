@@ -65,7 +65,14 @@ section{padding:64px 0 10px}
 .clock-card .t{font-size:22px;font-weight:800;color:var(--gold2);font-variant-numeric:tabular-nums}
 .clock-card .d{font-size:12px;color:var(--muted)}
 /* office map */
-.map-wrap{position:relative}
+.map-wrap{position:relative;overflow:hidden;border-radius:22px}
+.story-btn{background:linear-gradient(135deg,var(--gold),#e8890c);color:#231300;border:none;border-radius:14px;padding:12px 18px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(245,166,35,.35);transition:.2s;white-space:nowrap}
+.story-btn:hover{transform:translateY(-2px)}
+.story-btn:disabled{opacity:.65;cursor:default;transform:none}
+#officemap{transition:transform 3s ease-in-out;transform-origin:0 0}
+.chip.tea::after{content:'🍵';position:absolute;top:-13px;right:-9px;font-size:15px;filter:drop-shadow(0 2px 2px rgba(20,34,74,.4))}
+.chip.dancing img{animation:jig .45s ease-in-out infinite}
+@keyframes jig{0%,100%{transform:rotate(-10deg) translateY(0)}50%{transform:rotate(10deg) translateY(-7px)}}
 .office-map{position:relative;height:400px;border-radius:22px;border:1px solid var(--line);overflow:hidden;
   background:
    repeating-linear-gradient(0deg,rgba(30,86,224,.08) 0 1px,transparent 1px 44px),
@@ -90,6 +97,9 @@ section{padding:64px 0 10px}
 .office-map.closed .chip{filter:grayscale(.7);opacity:.55}
 .closed-overlay{position:absolute;inset:0;display:none;place-items:center;z-index:8;pointer-events:none}
 .office-map.closed ~ .closed-overlay{display:grid}
+.map-wrap.story .closed-overlay{display:none}
+.map-wrap.story .office-map.closed{filter:none;opacity:1}
+.map-wrap.story .office-map.closed .chip{filter:none;opacity:1}
 .closed-card{background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:16px;padding:16px 26px;text-align:center;backdrop-filter:blur(6px)}
 .closed-card b{font-size:17px;display:block;margin-bottom:4px}
 .closed-card span{font-size:13px;color:var(--muted)}
@@ -211,7 +221,10 @@ footer b{color:var(--gold2)}
   <section id="map">
     <div class="sec-head">
       <div><h2>المكتب <span class="g">مباشرة</span></h2><p>ذلحين، لحظة بلحظة — شوف مين وين قاعد ومين باجتماع.</p></div>
-      <div class="clock-card"><div class="t" id="clock">--:--:--</div><div class="d" id="shift-info">توقيت صنعاء</div></div>
+      <div style="display:flex;gap:10px;align-items:stretch;flex-wrap:wrap">
+        <button class="story-btn" id="storybtn" type="button">☕ شوف قصة الشاي</button>
+        <div class="clock-card"><div class="t" id="clock">--:--:--</div><div class="d" id="shift-info">توقيت صنعاء</div></div>
+      </div>
     </div>
     <div class="map-wrap">
       <div class="office-map" id="officemap">
@@ -397,10 +410,10 @@ team.forEach(function(m,i){
   place(c,home[0],home[1]);
 });
 function place(c,x,y){c.dataset.cx=x;c.dataset.cy=y;moveChip(c,x,y);}
-function moveChip(c,x,y){c.dataset.cx=x;c.dataset.cy=y;var r=mapEl.getBoundingClientRect();var px=r.width*x/100,py=r.height*y/100;c.style.transform='translate('+px+'px,'+py+'px)';
+function moveChip(c,x,y){c.dataset.cx=x;c.dataset.cy=y;var px=mapEl.offsetWidth*x/100,py=mapEl.offsetHeight*y/100;c.style.transform='translate('+px+'px,'+py+'px)';
   var tk=document.getElementById('talk-'+c.dataset.idx);if(tk){tk.style.transform='translate('+(px-60)+'px,'+(py-62)+'px)';}}
 function wander(){
-  if(!OPEN){return;}
+  if(!OPEN||window._story){return;}
   var i=Math.floor(Math.random()*chips.length);
   if(team[i].boss)return;
   var c=chips[i];
@@ -410,7 +423,7 @@ function wander(){
   setTimeout(function(){if(OPEN)moveChip(c,+c.dataset.hx,+c.dataset.hy);},9000+Math.random()*8000);
 }
 function meeting(){
-  if(!OPEN){return;}
+  if(!OPEN||window._story){return;}
   var picks=chips.slice().sort(function(){return Math.random()-.5;}).slice(0,3+Math.floor(Math.random()*2));
   picks.forEach(function(c,k){setTimeout(function(){moveChip(c,WAY.meeting[0]+(k%3)*4,WAY.meeting[1]+Math.floor(k/3)*8);},k*600);});
   setTimeout(function(){picks.forEach(function(c){if(OPEN)moveChip(c,+c.dataset.hx,+c.dataset.hy);});},24000+Math.random()*10000);
@@ -418,7 +431,7 @@ function meeting(){
 function parkAll(){chips.forEach(function(c,k){moveChip(c,86+(k%4)*3,86-Math.floor(k/4)*8);});}
 setInterval(wander,4500);
 function maidRoute(){
-  if(!OPEN||!window._maid)return;
+  if(!OPEN||!window._maid||window._story)return;
   var c=window._maid;
   var toBoss=Math.random()<0.28;
   var d=toBoss?[82,20]:WAY.desk[Math.floor(Math.random()*6)];
@@ -428,7 +441,7 @@ function maidRoute(){
 setInterval(maidRoute,15000);
 setInterval(meeting,75000);
 window.addEventListener('resize',function(){chips.forEach(function(c){var t=c.style.transform;});});
-setInterval(function(){if(!OPEN){parkAll();}},2000);
+setInterval(function(){if(!OPEN&&!window._story){parkAll();}},2000);
 /* employee-to-employee chatter */
 var CHAT=[
  [1,2,'خلصت بوست عرض المطاعم، وش رأيك؟','خرافي يا ريم! بنزله ٦ المسا 🔥'],
@@ -445,15 +458,15 @@ var CHAT=[
 ];
 function showTalk(i,txt,dur){
   var tk=document.getElementById('talk-'+i);if(!tk)return;
-  var c=chips[i];var r=mapEl.getBoundingClientRect();
-  var px=r.width*(+c.dataset.cx)/100,py=r.height*(+c.dataset.cy)/100;
+  var c=chips[i];
+  var px=mapEl.offsetWidth*(+c.dataset.cx)/100,py=mapEl.offsetHeight*(+c.dataset.cy)/100;
   tk.innerHTML='<span class="who">'+team[i].name+'</span>'+txt;
   tk.style.transform='translate('+(px-60)+'px,'+(py-62)+'px)';
   tk.style.opacity='1';
   setTimeout(function(){tk.style.opacity='0';},dur);
 }
 function chatter(){
-  if(!OPEN)return;
+  if(!OPEN||window._story)return;
   var c=CHAT[Math.floor(Math.random()*CHAT.length)];
   showTalk(c[0],c[2],3600);
   setTimeout(function(){if(OPEN)showTalk(c[1],c[3],4200);},4200);
@@ -507,6 +520,51 @@ document.getElementById('chat-send').addEventListener('click',sendChat);
 document.getElementById('chat-text').addEventListener('keydown',function(e){if(e.key==='Enter')sendChat();});
 selectEmp(0);
 document.querySelectorAll('.ask.svc').forEach(function(b){b.addEventListener('click',function(){var i=team.findIndex(function(m){return m.svc;});if(i>=0){selectEmp(i);document.getElementById('chat').scrollIntoView({behavior:'smooth'});}});});
+/* ---------- tea story (demo mode) ---------- */
+function zoomTo(x,y){
+  var W=mapEl.offsetWidth,H=mapEl.offsetHeight;
+  var z=W<640?2.6:3.4;
+  var px=W*x/100,py=H*y/100;
+  mapEl.style.transform='translate('+(W/2-px*z)+'px,'+(H/2-py*z)+'px) scale('+z+')';
+}
+function zoomReset(){mapEl.style.transform='';}
+function teaStory(){
+  if(window._story)return;window._story=true;
+  var btn=document.getElementById('storybtn');btn.disabled=true;btn.textContent='القصة شغالة… ☕';
+  var iM=team.findIndex(function(m){return m.svc;}),iB=team.findIndex(function(m){return m.boss;});
+  var iR=team.findIndex(function(m){return m.name=='ريم';}),iK=team.findIndex(function(m){return m.name=='كنان';});
+  var maid=chips[iM];
+  document.querySelector('.map-wrap').classList.add('story');
+  chips.forEach(function(c){place(c,+c.dataset.hx,+c.dataset.hy);});
+  maid.classList.add('tea');
+  zoomTo(WAY.coffee[0],WAY.coffee[1]);
+  setTimeout(function(){showTalk(iM,'شاي عدّل من إيدي، من يشتي؟ ☕',2600);},1000);
+  var hx=+chips[iR].dataset.hx,hy=+chips[iR].dataset.hy;
+  setTimeout(function(){moveChip(maid,hx+3,hy+3);zoomTo(hx+3,hy+4);},4200);
+  setTimeout(function(){showTalk(iM,'تشتين شاي يا ريم؟ ☕',2300);},7800);
+  setTimeout(function(){showTalk(iR,'لا شكراً يا لطيفة، بعدني 🙏',2500);},10300);
+  var kx=+chips[iK].dataset.hx,ky=+chips[iK].dataset.hy;
+  setTimeout(function(){moveChip(maid,kx+3,ky+3);zoomTo(kx+3,ky+4);},13400);
+  setTimeout(function(){showTalk(iM,'شاي يا كنان؟ ☕',2100);},17000);
+  setTimeout(function(){showTalk(iK,'بعدني بعد يا لطيفة 🙏',2500);},19300);
+  var bx=+chips[iB].dataset.hx,by=+chips[iB].dataset.hy;
+  setTimeout(function(){moveChip(maid,bx-2,by+4);zoomTo(bx-1,by+3);},22400);
+  setTimeout(function(){showTalk(iB,'هاتيها يا لطيفة، دايماً سبّاقة 👌',3000);},26000);
+  setTimeout(function(){maid.classList.remove('tea');maid.classList.add('dancing');},28400);
+  setTimeout(function(){showTalk(iM,'مديري ما يتأخر عليه الشاي ☕💛',2800);},29200);
+  setTimeout(function(){
+    maid.classList.remove('dancing');
+    zoomReset();
+    setTimeout(function(){
+      chips.forEach(function(c){place(c,+c.dataset.hx,+c.dataset.hy);});
+      document.querySelector('.map-wrap').classList.remove('story');
+      window._story=false;
+      btn.disabled=false;btn.textContent='☕ شوف قصة الشاي';
+    },3100);
+  },33600);
+}
+document.getElementById('storybtn').addEventListener('click',teaStory);
+if(location.hash==='#teastory'){document.getElementById('map').scrollIntoView({behavior:'instant'});setTimeout(teaStory,1500);}
 /* ---------- feed ---------- */
 var feedEl=document.getElementById('feed');
 var acts=[
