@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>مكتب جي الافتراضي | فريقك يشتغل لك</title>
 <meta name="description" content="مكتب جي الافتراضي — فريق موظفين ذكاء اصطناعي يشتغل لتطبيق جي: تصميم، تسويق، محتوى، برمجة، دعم ونزولات ميدانية."/>
+<link rel="icon" type="image/png" href="logo.png"/>
+<link rel="apple-touch-icon" href="logo.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin"/>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
@@ -24,7 +26,7 @@ body::before{content:'';position:fixed;inset:0;background:
 header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(10,20,46,.75);border-bottom:1px solid rgba(30,50,100,.6)}
 .hd{display:flex;align-items:center;justify-content:space-between;height:66px}
 .brand{display:flex;align-items:center;gap:12px}
-.brand .logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--blue),#1a3fa0);display:grid;place-items:center;font-weight:900;font-size:24px;color:#fff;box-shadow:0 0 18px rgba(47,107,255,.45);border:1px solid rgba(245,166,35,.5)}
+.brand .logo{width:42px;height:42px;border-radius:12px;box-shadow:0 0 18px rgba(47,107,255,.45);border:1px solid rgba(245,166,35,.5)}
 .brand b{font-size:19px;font-weight:800}
 .brand small{display:block;font-size:12px;color:var(--muted);font-weight:500}
 .live-pill{display:flex;align-items:center;gap:8px;background:rgba(47,210,125,.1);border:1px solid rgba(47,210,125,.4);color:var(--green);padding:7px 14px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}
@@ -32,17 +34,17 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rg
 .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(47,210,125,.7);animation:pulse 1.6s infinite;flex:none}
 .live-pill.closed .dot{background:var(--red);animation:none;box-shadow:none}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(47,210,125,0)}100%{box-shadow:0 0 0 0 rgba(47,210,125,0)}}
-.hero{padding:44px 0 18px;display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}
+.hero{padding:48px 0 18px;text-align:center}
 .hero h1{font-size:clamp(30px,4.6vw,52px);font-weight:900;line-height:1.25}
 .hero h1 .g{color:var(--gold)}
-.hero p.sub{margin:16px 0 26px;color:var(--muted);font-size:17px;line-height:1.9;max-width:520px}
-.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero p.sub{margin:16px auto 28px;color:var(--muted);font-size:17px;line-height:1.9;max-width:680px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center}
 .btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;border-radius:14px;padding:14px 26px;font-size:16px;transition:.2s;border:1px solid transparent;cursor:pointer;font-family:inherit}
 .btn-gold{background:linear-gradient(135deg,var(--gold),#e8890c);color:#231300;box-shadow:0 8px 24px rgba(245,166,35,.35)}
 .btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(245,166,35,.45)}
 .btn-ghost{border-color:var(--line);color:var(--text);background:rgba(16,31,69,.6)}
 .btn-ghost:hover{border-color:var(--blue-soft)}
-.hero-art{position:relative}
+.hero-art{position:relative;margin-top:38px}
 .hero-art img{width:100%;border-radius:22px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(91,140,255,.15);transition:filter .6s,opacity .6s}
 .hero-art.closed img{filter:grayscale(.5) brightness(.6)}
 .hero-badge{position:absolute;bottom:16px;right:16px;background:rgba(10,20,46,.88);border:1px solid var(--line);border-radius:14px;padding:10px 16px;display:flex;gap:10px;align-items:center;backdrop-filter:blur(8px)}
@@ -171,13 +173,13 @@ section{padding:64px 0 10px}
 .final p{color:var(--muted);margin:12px auto 26px;max-width:520px;line-height:1.9;position:relative}
 footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--muted);font-size:13.5px}
 footer b{color:var(--gold2)}
-@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:28px}}
+@media(max-width:900px){.hero{padding-top:28px}}
 @media(max-width:640px){.office-map{height:320px}.hd small{display:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap hd">
-  <div class="brand"><div class="logo">جي</div><div><b>مكتب جي الافتراضي</b><small>فريق تطبيق جي · يشتغل بالذكاء الاصطناعي</small></div></div>
+  <div class="brand"><img class="logo" src="logo.png" alt="شعار تطبيق جي"/><div><b>مكتب جي الافتراضي</b><small>فريق تطبيق جي · يشتغل بالذكاء الاصطناعي</small></div></div>
   <div class="live-pill" id="pill"><span class="dot"></span> <span id="pill-txt">المكتب مفتوح الآن</span></div>
 </div></header>
 
@@ -193,7 +195,7 @@ footer b{color:var(--gold2)}
     </div>
     <div class="hero-art" id="heroart">
       <img src="hero.jpg" alt="مكتب جي الافتراضي — مشهد ثلاثي الأبعاد للمكتب" loading="eager"/>
-      <div class="hero-badge"><span class="dot"></span><span id="hero-badge-txt">الآن في المكتب: <b>7 موظفين يشتغلون</b></span></div>
+      <div class="hero-badge"><span class="dot"></span><span id="hero-badge-txt">الآن في المكتب: <b>8 موظفين يشتغلون</b></span></div>
     </div>
   </div>
 </div>
@@ -270,7 +272,7 @@ footer b{color:var(--gold2)}
   </div>
 </div>
 
-<footer><div class="wrap">مكتب <b>جي</b> الافتراضي · فريق تطبيق جي — بطاقة الطالب الذكية · الدوام: 9:00 ص–1:00 م و 8:00 م–12:00 م بتوقيت صنعاء ⚡</div></footer>
+<footer><div class="wrap"><img src="logo.png" alt="شعار تطبيق جي" style="width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-left:10px"/>مكتب <b>جي</b> الافتراضي · فريق تطبيق جي — بطاقة الطالب الذكية · الدوام: 9:00 ص–1:00 م و 8:00 م–12:00 م بتوقيت صنعاء ⚡</div></footer>
 
 <script>//<![CDATA[
 var WA='https://wa.me/16508702892?text=';
@@ -318,7 +320,7 @@ function paintShift(){
     pill.classList.remove('closed');
     document.getElementById('pill-txt').textContent='المكتب مفتوح الآن';
     hero.classList.remove('closed');
-    document.getElementById('hero-badge-txt').innerHTML='الآن في المكتب: <b>7 موظفين يشتغلون</b>';
+    document.getElementById('hero-badge-txt').innerHTML='الآن في المكتب: <b>8 موظفين يشتغلون</b>';
     map.classList.remove('closed');
     ml.classList.remove('closed');ml.innerHTML='<span class="dot"></span> مباشر';
     document.getElementById('tickerwrap').classList.remove('paused');
