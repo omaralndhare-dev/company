@@ -121,6 +121,7 @@ section{padding:64px 0 10px}
 .member.boss .av{width:96px;height:96px;border-radius:22px;border-color:#9db9f5}
 .member.boss h3{font-size:21px}
 .member.boss .ask{background:#e9f0ff;color:#1e56d8;border:1px dashed rgba(30,86,224,.5);cursor:default;text-align:center;display:block}
+.member .ask.svc{background:#fff6e3;color:#d9820f;border:1px dashed rgba(217,130,15,.5);cursor:default}
 @media(max-width:640px){.member.boss{grid-column:span 1}}
 /* chat */
 .chat-grid{display:grid;grid-template-columns:260px 1fr;gap:18px}
@@ -195,7 +196,7 @@ footer b{color:var(--gold2)}
     </div>
     <div class="hero-art" id="heroart">
       <img src="hero.jpg" alt="مكتب جي الافتراضي — مشهد ثلاثي الأبعاد للمكتب" loading="eager"/>
-      <div class="hero-badge"><span class="dot"></span><span id="hero-badge-txt">الآن في المكتب: <b>8 موظفين يشتغلون</b></span></div>
+      <div class="hero-badge"><span class="dot"></span><span id="hero-badge-txt">الآن في المكتب: <b>9 موظفين يشتغلون</b></span></div>
     </div>
   </div>
 </div>
@@ -300,7 +301,9 @@ var team=[
   hello:'هلا! أنا فهد، فريق الميدان. وش المحلات اللي تشتي ننزل لها؟',
   st:['في نزول ميداني لمحلات حدة...','يتفاوض مع مطعم جديد ينضم لجي...','يزور مقهى ويعرض بطاقة جي...','يجهز قائمة تجار صنعاء المستهدفين...']},
  {name:'عمر',role:'المدير العام',img:'boss.png',boss:true,icon:'👔',ask:'',hello:'هلا والله! أنا عمر، المدير العام. المكتب كله تحت أمرك.',
-  st:['يطّلع على أرقام جي ويوجّه الفريق...','يراقب المكتب من زاويته المفضلة 👀','يراجع خطة التوسع القادمة...','يوقّع شراكة جديدة لجي...']}
+  st:['يطّلع على أرقام جي ويوجّه الفريق...','يراقب المكتب من زاويته المفضلة 👀','يراجع خطة التوسع القادمة...','يوقّع شراكة جديدة لجي...']},
+ {name:'لطيفة',role:'ضيافة المكتب',img:'maid.png',svc:true,icon:'☕',ask:'',hello:'هلا! أنا لطيفة، ضيافة المكتب. الشاي والقهوة عليّ.',
+  st:['تجهز شاي بالنعناع في الكوفي بار...','توزع القهوة على مكاتب الفريق...','توصل قهوة عمر لمكتبه ☕','ترتب الكوفي بار وتجهز الأكواب...']}
 ];
 /* ---------- shifts ---------- */
 function sanaaNow(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Aden'}));}
@@ -320,7 +323,7 @@ function paintShift(){
     pill.classList.remove('closed');
     document.getElementById('pill-txt').textContent='المكتب مفتوح الآن';
     hero.classList.remove('closed');
-    document.getElementById('hero-badge-txt').innerHTML='الآن في المكتب: <b>8 موظفين يشتغلون</b>';
+    document.getElementById('hero-badge-txt').innerHTML='الآن في المكتب: <b>9 موظفين يشتغلون</b>';
     map.classList.remove('closed');
     ml.classList.remove('closed');ml.innerHTML='<span class="dot"></span> مباشر';
     document.getElementById('tickerwrap').classList.remove('paused');
@@ -346,7 +349,7 @@ team.forEach(function(m,i){
    '<div><h3>'+m.name+'</h3><div class="role">'+m.role+'</div></div></div>'+
    '<div class="status"><span id="st'+i+'"></span><span class="cursor"></span></div>'+
    '<div class="bar"><i id="bar'+i+'"></i></div>'+
-   (m.boss?'<span class="ask">هذا أنت يا كبير 👑</span>':'<a class="ask" target="_blank" rel="noopener" href="'+WA+enc(m.ask)+'">اطلب من '+m.name+' 💬</a>');
+   (m.boss?'<span class="ask">هذا أنت يا كبير 👑</span>':(m.svc?'<span class="ask svc">تدلّعنا بالشاي والقهوة ☕</span>':'<a class="ask" target="_blank" rel="noopener" href="'+WA+enc(m.ask)+'">اطلب من '+m.name+' 💬</a>'));
   grid.appendChild(d);
 });
 function typeLoop(i){
@@ -378,7 +381,8 @@ team.forEach(function(m,i){
   var c=document.createElement('div');c.className='chip';
   c.innerHTML='<img src="'+m.img+'" alt="'+m.name+'"/><div class="nm">'+m.name+'</div>';
   mapEl.appendChild(c);chips.push(c);
-  var home=m.boss?[79,22]:WAY.desk[i%6];
+  if(m.svc)window._maid=c;
+  var home=m.boss?[79,22]:(m.svc?WAY.coffee:WAY.desk[i%6]);
   c.dataset.hx=home[0];c.dataset.hy=home[1];c.dataset.idx=i;
   var tk=document.createElement('div');tk.className='talk';tk.id='talk-'+i;
   mapEl.appendChild(tk);
@@ -404,6 +408,15 @@ function meeting(){
 }
 function parkAll(){chips.forEach(function(c,k){moveChip(c,86+(k%4)*3,86-Math.floor(k/4)*8);});}
 setInterval(wander,4500);
+function maidRoute(){
+  if(!OPEN||!window._maid)return;
+  var c=window._maid;
+  var toBoss=Math.random()<0.28;
+  var d=toBoss?[79,22]:WAY.desk[Math.floor(Math.random()*6)];
+  moveChip(c,d[0]+(Math.random()*4-2),d[1]+(Math.random()*4-2));
+  setTimeout(function(){if(OPEN)moveChip(c,WAY.coffee[0],WAY.coffee[1]);},7000+Math.random()*5000);
+}
+setInterval(maidRoute,15000);
 setInterval(meeting,75000);
 window.addEventListener('resize',function(){chips.forEach(function(c){var t=c.style.transform;});});
 setInterval(function(){if(!OPEN){parkAll();}},2000);
@@ -417,7 +430,8 @@ var CHAT=[
  [5,3,'يا كنان، في طالب ما يقدر يسجل دخول','بشوفها الحين، دقايق وتنحل 💻'],
  [0,6,'فهد، كم تاجر باقي لنا هالأسبوع؟','خمسة يا جيمي، وبكرة نزول جديد 🧭'],
  [1,4,'أروى، أبغى وصف قصير لعرض الكافيهات','دقيقتين ويخلص يا ريم ☕'],
- [7,0,'جيمي، وش أخبار التجار الجدد؟','خمسة ينضمون هالأسبوع يا عمر، كل شي تمام 💪']
+ [7,0,'جيمي، وش أخبار التجار الجدد؟','خمسة ينضمون هالأسبوع يا عمر، كل شي تمام 💪'],
+ [8,7,'قهوتك يا عمر، زي ما تحبها بالضبط ☕','تسلميلي يا لطيفة، دايماً سبّاقة 👌']
 ];
 function showTalk(i,txt,dur){
   var tk=document.getElementById('talk-'+i);if(!tk)return;
@@ -440,7 +454,7 @@ setTimeout(chatter,5000);
 var cur=0;
 var picker=document.getElementById('picker');
 team.forEach(function(m,i){
-  if(m.boss)return;
+  if(m.boss||m.svc)return;
   var b=document.createElement('button');b.type='button';b.className='pick'+(i===0?' sel':'');
   b.innerHTML='<img src="'+m.img+'" alt=""/><div><div class="pn">'+m.icon+' '+m.name+'</div><div class="pr">'+m.role+'</div></div>';
   b.addEventListener('click',function(){selectEmp(i);});
