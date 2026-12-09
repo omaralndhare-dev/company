@@ -79,6 +79,10 @@ section{padding:64px 0 10px}
 .map-el.desk{background:rgba(47,107,255,.10);border-color:rgba(30,86,224,.3)}
 .map-el .scr{width:16px;height:10px;border-radius:2px;background:var(--blue-soft);box-shadow:0 0 8px rgba(91,140,255,.8);margin-top:4px}
 .office-map.closed .map-el .scr{background:#b9c4dd;box-shadow:none}
+.map-el.glass{background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(214,228,255,.6));border:2px solid rgba(30,86,224,.6);box-shadow:0 8px 22px rgba(30,86,224,.18),inset 0 0 26px rgba(255,255,255,.8);z-index:2}
+.map-el.glass b{color:#1e56d8;font-size:13px}
+.chip.bosschip{width:48px}
+.chip.bosschip img{width:44px;height:44px;border-color:#d9820f;box-shadow:0 0 0 3px rgba(217,130,15,.4),0 6px 14px rgba(20,34,74,.35)}
 .map-label{position:absolute;font-size:11px;color:var(--muted);font-weight:700}
 .chip{position:absolute;left:0;top:0;width:38px;text-align:center;transition:transform 3.2s ease-in-out,opacity .8s,filter .8s;z-index:5;will-change:transform}
 .chip img{width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);object-fit:cover;background:#e8eefc;box-shadow:0 4px 12px rgba(20,34,74,.25)}
@@ -110,7 +114,7 @@ section{padding:64px 0 10px}
 @keyframes blink{50%{opacity:0}}
 .bar{height:5px;border-radius:99px;background:#e0e9fb;margin-top:12px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--gold));width:30%;transition:width 1.2s ease}
-.member .ask{margin-top:14px;display:block;text-align:center;text-decoration:none;font-size:14px;font-weight:800;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px;transition:.2s;background:rgba(242,246,255,.85)}
+.member .ask{margin-top:14px;display:block;text-align:center;text-decoration:none;font:inherit;font-size:14px;font-weight:800;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px;transition:.2s;background:rgba(242,246,255,.85)}
 .member .ask:hover{background:var(--blue);border-color:var(--blue);color:#fff}
 .member.ceo{grid-column:span 2;background:linear-gradient(135deg,#fff6e3,#ffe9bd);border-color:rgba(217,130,15,.5)}
 .member.ceo .av{width:96px;height:96px;border-radius:22px}
@@ -121,7 +125,7 @@ section{padding:64px 0 10px}
 .member.boss .av{width:96px;height:96px;border-radius:22px;border-color:#9db9f5}
 .member.boss h3{font-size:21px}
 .member.boss .ask{background:#e9f0ff;color:#1e56d8;border:1px dashed rgba(30,86,224,.5);cursor:default;text-align:center;display:block}
-.member .ask.svc{background:#fff6e3;color:#d9820f;border:1px dashed rgba(217,130,15,.5);cursor:default}
+.member .ask.svc{background:#fff6e3;color:#d9820f;border:1px dashed rgba(217,130,15,.5);cursor:pointer;font-weight:800}
 @media(max-width:640px){.member.boss{grid-column:span 1}}
 /* chat */
 .chat-grid{display:grid;grid-template-columns:260px 1fr;gap:18px}
@@ -212,7 +216,8 @@ footer b{color:var(--gold2)}
     <div class="map-wrap">
       <div class="office-map" id="officemap">
         <div class="map-live" id="maplive"><span class="dot"></span> مباشر</div>
-        <div class="map-el room" style="right:4%;top:10%;width:26%;height:38%"><div><b>قاعة الاجتماعات</b><br/>🪑🪑🪑🪑</div></div>
+        <div class="map-el glass" style="right:3%;top:8%;width:25%;height:24%"><div><b>👔 مكتب المدير</b><br/>زجاجي · يطل على المكتب كله</div></div>
+        <div class="map-el room" style="right:3%;top:36%;width:25%;height:24%"><div><b>قاعة الاجتماعات</b><br/>🪑🪑🪑🪑</div></div>
         <div class="map-el" style="left:4%;top:10%;width:17%;height:26%"><div>☕ كوفي بار</div></div>
         <div class="map-el desk" style="left:28%;top:14%;width:12%;height:16%"><div class="scr"></div></div>
         <div class="map-el desk" style="left:44%;top:14%;width:12%;height:16%"><div class="scr"></div></div>
@@ -220,7 +225,7 @@ footer b{color:var(--gold2)}
         <div class="map-el desk" style="left:28%;top:44%;width:12%;height:16%"><div class="scr"></div></div>
         <div class="map-el desk" style="left:44%;top:44%;width:12%;height:16%"><div class="scr"></div></div>
         <div class="map-el desk" style="left:60%;top:44%;width:12%;height:16%"><div class="scr"></div></div>
-        <div class="map-el" style="left:78%;top:44%;width:14%;height:16%"><div>📋 سبورة</div></div>
+        <div class="map-el" style="left:4%;bottom:7%;width:15%;height:16%"><div>📋 سبورة</div></div>
         <div class="map-label" style="bottom:12px;right:18px">🚪 المدخل</div>
       </div>
       <div class="closed-overlay"><div class="closed-card"><b>المكتب مغلق ذلحين 🌙</b><span>الدوام: 9:00 ص – 1:00 م · و 8:00 م – 12:00 م</span></div></div>
@@ -349,7 +354,7 @@ team.forEach(function(m,i){
    '<div><h3>'+m.name+'</h3><div class="role">'+m.role+'</div></div></div>'+
    '<div class="status"><span id="st'+i+'"></span><span class="cursor"></span></div>'+
    '<div class="bar"><i id="bar'+i+'"></i></div>'+
-   (m.boss?'<span class="ask">هذا أنت يا كبير 👑</span>':(m.svc?'<span class="ask svc">تدلّعنا بالشاي والقهوة ☕</span>':'<a class="ask" target="_blank" rel="noopener" href="'+WA+enc(m.ask)+'">اطلب من '+m.name+' 💬</a>'));
+   (m.boss?'<span class="ask">هذا أنت يا كبير 👑</span>':(m.svc?'<button type="button" class="ask svc" data-svc="1">تدلّعنا بالشاي والقهوة ☕</button>':'<a class="ask" target="_blank" rel="noopener" href="'+WA+enc(m.ask)+'">اطلب من '+m.name+' 💬</a>'));
   grid.appendChild(d);
 });
 function typeLoop(i){
@@ -375,14 +380,14 @@ clock();setInterval(clock,1000);
 setInterval(function(){var o=inShift();if(o!==OPEN){OPEN=o;paintShift();}},30000);
 /* ---------- office map movement ---------- */
 var mapEl=document.getElementById('officemap');
-var WAY={desk:[[29,32],[45,32],[61,32],[29,62],[45,62],[61,62]],meeting:[20,26],coffee:[10,46],board:[82,66],entrance:[88,90]};
+var WAY={desk:[[29,32],[45,32],[61,32],[29,62],[45,62],[61,62]],meeting:[82,46],coffee:[10,46],board:[10,80],entrance:[88,90]};
 var chips=[];
 team.forEach(function(m,i){
-  var c=document.createElement('div');c.className='chip';
+  var c=document.createElement('div');c.className='chip'+(m.boss?' bosschip':'');
   c.innerHTML='<img src="'+m.img+'" alt="'+m.name+'"/><div class="nm">'+m.name+'</div>';
   mapEl.appendChild(c);chips.push(c);
   if(m.svc)window._maid=c;
-  var home=m.boss?[79,22]:(m.svc?WAY.coffee:WAY.desk[i%6]);
+  var home=m.boss?[82,20]:(m.svc?WAY.coffee:WAY.desk[i%6]);
   c.dataset.hx=home[0];c.dataset.hy=home[1];c.dataset.idx=i;
   var tk=document.createElement('div');tk.className='talk';tk.id='talk-'+i;
   mapEl.appendChild(tk);
@@ -394,6 +399,7 @@ function moveChip(c,x,y){c.dataset.cx=x;c.dataset.cy=y;var r=mapEl.getBoundingCl
 function wander(){
   if(!OPEN){return;}
   var i=Math.floor(Math.random()*chips.length);
+  if(team[i].boss)return;
   var c=chips[i];
   var spots=[WAY.meeting,WAY.coffee,WAY.board,WAY.desk[Math.floor(Math.random()*6)]];
   var sp=spots[Math.floor(Math.random()*spots.length)];
@@ -412,7 +418,7 @@ function maidRoute(){
   if(!OPEN||!window._maid)return;
   var c=window._maid;
   var toBoss=Math.random()<0.28;
-  var d=toBoss?[79,22]:WAY.desk[Math.floor(Math.random()*6)];
+  var d=toBoss?[82,20]:WAY.desk[Math.floor(Math.random()*6)];
   moveChip(c,d[0]+(Math.random()*4-2),d[1]+(Math.random()*4-2));
   setTimeout(function(){if(OPEN)moveChip(c,WAY.coffee[0],WAY.coffee[1]);},7000+Math.random()*5000);
 }
@@ -454,8 +460,9 @@ setTimeout(chatter,5000);
 var cur=0;
 var picker=document.getElementById('picker');
 team.forEach(function(m,i){
-  if(m.boss||m.svc)return;
+  if(m.boss)return;
   var b=document.createElement('button');b.type='button';b.className='pick'+(i===0?' sel':'');
+  b.dataset.i=i;
   b.innerHTML='<img src="'+m.img+'" alt=""/><div><div class="pn">'+m.icon+' '+m.name+'</div><div class="pr">'+m.role+'</div></div>';
   b.addEventListener('click',function(){selectEmp(i);});
   picker.appendChild(b);
@@ -463,7 +470,7 @@ team.forEach(function(m,i){
 function selectEmp(i){
   cur=i;
   var picks=picker.querySelectorAll('.pick');
-  picks.forEach(function(p,k){p.classList.toggle('sel',k===i);});
+  picks.forEach(function(p){p.classList.toggle('sel',+p.dataset.i===i);});
   document.getElementById('ch-av').src=team[i].img;
   document.getElementById('ch-name').textContent=team[i].name;
   setChatStatus();
@@ -495,6 +502,7 @@ function sendChat(){
 document.getElementById('chat-send').addEventListener('click',sendChat);
 document.getElementById('chat-text').addEventListener('keydown',function(e){if(e.key==='Enter')sendChat();});
 selectEmp(0);
+document.querySelectorAll('.ask.svc').forEach(function(b){b.addEventListener('click',function(){var i=team.findIndex(function(m){return m.svc;});if(i>=0){selectEmp(i);document.getElementById('chat').scrollIntoView({behavior:'smooth'});}});});
 /* ---------- feed ---------- */
 var feedEl=document.getElementById('feed');
 var acts=[
